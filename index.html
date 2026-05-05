@@ -3,140 +3,335 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JACARANDA STUDIO | Architectural & Industrial Construction</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <title>JACARANDA STUDIO SAO DIMAS SPE LTDA | Advanced Construction Engineering</title>
     <style>
         :root {
-            --brand-gold: #b19470;
-            --dark-obsidian: #1a1a1a;
-            --soft-white: #f9f9f9;
-            --muted-gray: #777;
+            --primary: #0f172a; /* Midnight Slate */
+            --accent: #d4af37;  /* Construction Gold */
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --white: #ffffff;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Montserrat', sans-serif; background: var(--soft-white); color: var(--dark-obsidian); line-height: 1.7; }
-        h1, h2, h3 { font-family: 'Playfair Display', serif; }
-        .container { max-width: 1300px; margin: 0 auto; padding: 0 50px; }
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.8;
+        }
 
-        /* HERO */
-        .hero { 
-            height: 100vh; 
-            display: flex; 
-            align-items: center; 
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
-                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
-            color: white; 
+        /* 1. HERO SECTION */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 160px 10% 120px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.4rem;
+            margin-top: 30px;
+            max-width: 800px;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
+        section {
+            padding: 100px 10%;
+        }
+
+        .label {
+            display: block;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin: 0 0 40px;
+            color: var(--primary);
+        }
+
+        /* 2. ABOUT US */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 80px;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        /* 3. SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .service-card {
+            padding: 40px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent);
+            background-color: var(--bg-light);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* 4. ADVANTAGES */
+        .advantage-block {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+        }
+
+        .advantage-item h4 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* 5. PROCESS */
+        .process-list {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            counter-reset: step;
+        }
+
+        .step {
+            flex: 1;
+            padding: 0 30px;
+            position: relative;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: "0" counter(step);
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--bg-light);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .step h4 {
+            font-size: 1.2rem;
+            margin: 0 0 15px;
+            color: var(--primary);
+        }
+
+        /* 6. CONTACT FORM */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
             text-align: center;
         }
-        .hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); margin-bottom: 20px; letter-spacing: -1px; }
-        .hero p { font-size: 1rem; text-transform: uppercase; letter-spacing: 5px; opacity: 0.9; }
 
-        /* SECTIONS */
-        section { padding: 150px 0; }
-        .tagline { color: var(--brand-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; margin-bottom: 20px; display: block; }
-        .section-title { font-size: 3.5rem; margin-bottom: 50px; line-height: 1.1; }
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 60px;
+        }
 
-        /* ABOUT */
-        .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 100px; align-items: start; }
-        .about-content p { font-size: 1.2rem; margin-bottom: 30px; color: var(--muted-gray); }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 20px;
+            border: 1px solid var(--border);
+            font-family: inherit;
+            box-sizing: border-box;
+            background: var(--bg-light);
+        }
 
-        /* SERVICES TILES */
-        .service-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #ddd; }
-        .service-item { background: white; padding: 80px 40px; transition: 0.4s; }
-        .service-item:hover { background: var(--brand-gold); color: white; }
-        .service-item h3 { margin-bottom: 20px; font-size: 1.8rem; }
+        .contact-form textarea { grid-column: span 2; }
 
-        /* CONTACT */
-        .contact-box { background: var(--dark-obsidian); color: white; padding: 100px 80px; border-radius: 5px; margin-top: -50px; }
-        .form-input { width: 100%; padding: 20px 0; background: transparent; border: none; border-bottom: 1px solid #444; color: white; margin-bottom: 40px; font-family: inherit; font-size: 1rem; }
-        .form-input:focus { outline: none; border-bottom-color: var(--brand-gold); }
-        .submit-btn { padding: 20px 60px; background: var(--brand-gold); color: white; border: none; cursor: pointer; text-transform: uppercase; font-weight: 600; letter-spacing: 2px; }
+        .contact-form button {
+            grid-column: span 2;
+            padding: 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-        /* FOOTER */
-        footer { padding: 100px 0; border-top: 1px solid #eee; font-size: 0.9rem; }
-        .footer-flex { display: flex; justify-content: space-between; align-items: center; }
+        .contact-form button:hover { background: var(--accent); color: var(--primary); }
 
-        @media (max-width: 992px) {
-            .about-grid, .service-list { grid-template-columns: 1fr; }
-            .container { padding: 0 30px; }
+        /* 7. FOOTER */
+        footer {
+            padding: 80px 10%;
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-cols {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-brand h5 { font-size: 1.5rem; margin: 0 0 20px; }
+
+        @media (max-width: 900px) {
+            .about-grid, .services-grid, .advantage-block, .process-list, .footer-cols { grid-template-columns: 1fr; flex-direction: column; }
+            .contact-form { grid-template-columns: 1fr; }
+            .contact-form textarea, .contact-form button { grid-column: span 1; }
         }
     </style>
 </head>
 <body>
 
-    <header class="hero">
-        <div class="container">
-            <p>Nonresidential Building Construction</p>
-            <h1>JACARANDA STUDIO</h1>
-        </div>
+    <header>
+        <h1>Jacaranda Studio <br>Sao Dimas SPE LTDA</h1>
+        <p>Special Purpose Entity dedicated to advanced nonresidential building construction and large-scale industrial architectural engineering.</p>
     </header>
 
-    <section id="vision">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-content">
-                    <span class="tagline">Our Vision</span>
-                    <h2 class="section-title">Shaping the Industrial Landscape</h2>
-                    <p>JACARANDA STUDIO SAO DIMAS SPE LTDA. specializes in high-scale industrial and non-residential projects. We turn structural requirements into landmark facilities.</p>
-                    <p>Under the guidance of <strong>Osmair Gozetto</strong>, we focus on engineering integrity, efficiency, and the latest construction technologies to deliver superior build environments.</p>
+    <section>
+        <div class="about-grid">
+            <div>
+                <span class="label">Our Mandate</span>
+                <h2>Redefining Industrial Horizons</h2>
+                <div class="about-text">
+                    <p>Jacaranda Studio Sao Dimas SPE LTDA operates as a high-precision Special Purpose Entity (SPE) under the executive leadership of Key Principal Osmair Gozetto. We are engineered to handle the complexities of modern nonresidential construction, from initial structural foundations to heavy civil engineering projects.</p>
+                    <p>Our mandate is to deliver structural integrity and operational efficiency in the industrial sector. By focusing on niche building construction and subdivision projects, we provide the infrastructure necessary for global commercial expansion.</p>
                 </div>
-                <div class="about-meta">
-                    <div style="border-left: 4px solid var(--brand-gold); padding-left: 30px;">
-                        <h4 style="margin-bottom: 10px;">Primary Sector</h4>
-                        <p style="color: var(--muted-gray);">Construction of Buildings & Industrial Sites</p>
-                    </div>
-                </div>
+            </div>
+            <div style="border: 2px solid var(--accent); padding: 40px;">
+                <h4 style="margin-top: 0; text-transform: uppercase;">Profile Analytics</h4>
+                <p style="font-size: 0.9rem; margin-bottom: 5px;"><strong>Industry:</strong> Nonresidential Building Construction</p>
+                <p style="font-size: 0.9rem; margin-bottom: 5px;"><strong>Specialization:</strong> Industrial & Heavy Civil Engineering</p>
+                <p style="font-size: 0.9rem; margin-bottom: 5px;"><strong>ESG Standards:</strong> Compliance-Verified</p>
             </div>
         </div>
     </section>
 
-    <section style="padding-top: 0;">
-        <div class="container">
-            <div class="service-list">
-                <div class="service-item">
-                    <h3>01. Industrial</h3>
-                    <p>Comprehensive construction for manufacturing plants, warehouses, and logistics hubs.</p>
-                </div>
-                <div class="service-item">
-                    <h3>02. Commercial</h3>
-                    <p>State-of-the-art non-residential buildings designed for corporate and commercial use.</p>
-                </div>
-                <div class="service-item">
-                    <h3>03. Development</h3>
-                    <p>Expertise in land subdivision and heavy civil engineering infrastructure.</p>
-                </div>
+    <section style="background-color: var(--bg-light);">
+        <span class="label">Capabilities</span>
+        <h2>Engineering Core Structures</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Nonresidential Building</h3>
+                <p>Comprehensive construction of commercial and industrial facilities. We manage everything from operative building logistics to new construction of large-scale architectural assets.</p>
+            </div>
+            <div class="service-card">
+                <h3>Heavy Engineering</h3>
+                <p>Precision execution of highway, street, and bridge construction. Our civil engineering division manages land subdivision and foundation engineering for high-load projects.</p>
+            </div>
+            <div class="service-card">
+                <h3>Specialty Contracting</h3>
+                <p>Expert coordination of building exterior, finishing, and equipment contractors. We oversee the most technical phases of the structural lifecycle.</p>
             </div>
         </div>
     </section>
 
-    <section id="contact">
-        <div class="container">
-            <div class="contact-box">
-                <span class="tagline" style="color: var(--brand-gold);">Contact Us</span>
-                <h2 class="section-title" style="color: white; font-size: 2.5rem;">Start Your Build</h2>
-                <form>
-                    <input type="text" class="form-input" placeholder="Your Name">
-                    <input type="email" class="form-input" placeholder="info@jacarandastudiosaodimasspe.org">
-                    <textarea class="form-input" rows="1" placeholder="Project Description"></textarea>
-                    <button type="submit" class="submit-btn">Send Inquiry</button>
-                </form>
+    <section class="advantage-block">
+        <div class="advantage-item">
+            <h4>SPE Operational Agility</h4>
+            <p>Our status as a Special Purpose Entity allows for streamlined project management, focused financial allocation, and isolated risk profiles for high-stakes industrial developments.</p>
+        </div>
+        <div class="advantage-item">
+            <h4>Structural ESG Alignment</h4>
+            <p>We strictly align our construction methodologies with verified Environmental, Social, and Governance industry averages to ensure future-proof investments.</p>
+        </div>
+        <div class="advantage-item">
+            <h4>Operative Builder Expertise</h4>
+            <p>Moving beyond mere contracting, we act as operative builders, overseeing the synergy between finishing, foundation, and specialty trade contractors.</p>
+        </div>
+        <div class="advantage-item">
+            <h4>Civil Infrastructure Focus</h4>
+            <p>We are experts in the complex intersection of private nonresidential building and public heavy civil engineering projects.</p>
+        </div>
+    </section>
+
+    <section>
+        <span class="label">Methodology</span>
+        <h2>The Construction Lifecycle</h2>
+        <div class="process-list">
+            <div class="step">
+                <h4>Subdivision & Planning</h4>
+                <p>Strategic land evaluation and civil planning to ensure structural viability.</p>
             </div>
+            <div class="step">
+                <h4>Foundation & Engineering</h4>
+                <p>Executing the heavy structural groundwork required for industrial-grade facilities.</p>
+            </div>
+            <div class="step">
+                <h4>Exterior & Finishing</h4>
+                <p>Coordinating specialty trade contractors for the final architectural realization.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: var(--primary); color: white;">
+        <div class="form-container">
+            <span class="label" style="color: var(--accent);">Inquiry</span>
+            <h2 style="color: white;">Request Project Consultation</h2>
+            <p style="opacity: 0.7;">For partnership inquiries or technical structural proposals, please reach out via our secure communication portal.</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name / Organization">
+                <input type="email" placeholder="Professional Email">
+                <textarea rows="6" placeholder="Describe your construction or civil engineering requirements..."></textarea>
+                <button type="button">Initiate Strategy Proposal</button>
+            </form>
         </div>
     </section>
 
     <footer>
-        <div class="container">
-            <div class="footer-flex">
-                <div>
-                    <strong>JACARANDA STUDIO SAO DIMAS SPE LTDA.</strong><br>
-                    Official Construction Entity
-                </div>
-                <div style="text-align: right; color: var(--muted-gray);">
-                    &copy; 2026 All Rights Reserved.<br>
-                    Key Principal: Osmair Gozetto
-                </div>
+        <div class="footer-cols">
+            <div class="footer-brand">
+                <h5>Jacaranda Studio Sao Dimas</h5>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">A Specialized Purpose Entity for the Industrial Construction Sector.</p>
             </div>
+            <div>
+                <h6 style="text-transform: uppercase; margin-bottom: 20px;">Corporate</h6>
+                <p style="font-size: 0.9rem;">Principal: Osmair Gozetto</p>
+                <p style="font-size: 0.9rem;">Sector: Industrial Buildings</p>
+            </div>
+            <div>
+                <h6 style="text-transform: uppercase; margin-bottom: 20px;">Communication</h6>
+                <p style="font-size: 0.9rem;"><strong>Email:</strong> info@jacarandastudiosaodimasspe.org</p>
+                <p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-muted);">Available for global project consultations.</p>
+            </div>
+        </div>
+        <div style="margin-top: 60px; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">
+            &copy; 2026 Jacaranda Studio Sao Dimas SPE LTDA. All Rights Reserved.
         </div>
     </footer>
 
